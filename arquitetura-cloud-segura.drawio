@@ -1,0 +1,62 @@
+<mxfile host="65bd71144e">
+    <diagram id="arq-cloud-segura-simples" name="Arquitetura">
+        <mxGraphModel dx="1560" dy="775" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="720" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="title" parent="1" style="text;html=1;fontSize=16;fontStyle=1;align=left;verticalAlign=middle;" value="Arquitetura Cloud Segura" vertex="1">
+                    <mxGeometry height="30" width="320" x="20" y="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="vpc" parent="1" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;fillColor=none;strokeColor=#666666;verticalAlign=top;align=left;spacingLeft=10;fontStyle=1;perimeterSpacing=0;" value="&lt;span style=&quot;white-space: pre;&quot;&gt;&#x9;&lt;/span&gt;&lt;span style=&quot;white-space: pre;&quot;&gt;&#x9;&lt;/span&gt;&lt;span style=&quot;white-space: pre;&quot;&gt;&#x9;&lt;/span&gt;Rede virtual privada (VPC)" vertex="1">
+                    <mxGeometry height="640" width="760" x="360" y="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="sub_pub" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;verticalAlign=top;align=left;spacingLeft=10;" value="Sub-rede pública" vertex="1">
+                    <mxGeometry height="130" width="720" x="380" y="110" as="geometry"/>
+                </mxCell>
+                <mxCell id="user" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" value="Usuário (navegador)" vertex="1">
+                    <mxGeometry height="60" width="100" x="20" y="145" as="geometry"/>
+                </mxCell>
+                <mxCell id="uGI6iLobCXJbbQkMaO54-8" edge="1" parent="1" source="waf" style="edgeStyle=none;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="uGI6iLobCXJbbQkMaO54-1" value="">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="180" y="270" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="waf" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" value="WAF (proteção web)" vertex="1">
+                    <mxGeometry height="60" width="100" x="180" y="145" as="geometry"/>
+                </mxCell>
+                <mxCell id="lb" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#82b366;" value="Load Balancer (HTTPS)" vertex="1">
+                    <mxGeometry height="60" width="120" x="680" y="145" as="geometry"/>
+                </mxCell>
+                <mxCell id="vpn" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#82b366;" value="Gateway VPN" vertex="1">
+                    <mxGeometry height="60" width="140" x="900" y="145" as="geometry"/>
+                </mxCell>
+                <mxCell id="admin" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" value="Administrador" vertex="1">
+                    <mxGeometry height="60" width="120" x="1220" y="140" as="geometry"/>
+                </mxCell>
+                <mxCell id="f1" edge="1" parent="1" source="user" style="endArrow=classic;html=1;strokeWidth=2;" target="waf" value="1 · HTTPS 443">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="f2" edge="1" parent="1" source="waf" style="endArrow=classic;html=1;strokeWidth=2;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="uGI6iLobCXJbbQkMaO54-2" value="2 · HTTPS 443">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="320" y="90" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="f7" edge="1" parent="1" source="admin" style="endArrow=classic;html=1;strokeWidth=2;strokeColor=#d79b00;" target="vpn" value="7 · VPN (UDP 1194 / IPsec)">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="uGI6iLobCXJbbQkMaO54-1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;fillColor=light-dark(#f8cecc, #ededed);strokeColor=#b85450;fontSize=11;gradientColor=none;" value="&lt;b style=&quot;color: rgb(63, 63, 63); background-color: transparent;&quot;&gt;WAF:&amp;nbsp;&lt;/b&gt;&lt;span style=&quot;color: rgb(63, 63, 63); background-color: transparent;&quot;&gt;Web Application Firewall&lt;/span&gt;&lt;div&gt;&lt;span style=&quot;background-color: transparent; color: rgb(63, 63, 63);&quot;&gt;Mitiga: SQL Injection e XSS, Ataques DDoS, Acesso de IP&#39;s ou Países que queira bloquear acesso.&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;" vertex="1">
+                    <mxGeometry height="80" width="300" x="20" y="285" as="geometry"/>
+                </mxCell>
+                <mxCell id="uGI6iLobCXJbbQkMaO54-2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#82b366;" value="Internet Gateway" vertex="1">
+                    <mxGeometry height="60" width="120" x="420" y="145" as="geometry"/>
+                </mxCell>
+                <mxCell id="uGI6iLobCXJbbQkMaO54-6" edge="1" parent="1" source="uGI6iLobCXJbbQkMaO54-2" style="endArrow=classic;html=1;strokeWidth=2;entryX=0;entryY=0.5;entryDx=0;entryDy=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" target="lb" value="3 · HTTPS 443">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="540" y="174.5" as="sourcePoint"/>
+                        <mxPoint x="680" y="174.5" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>
