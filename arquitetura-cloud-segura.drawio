@@ -56,6 +56,30 @@
                         <mxPoint x="680" y="174.5" as="targetPoint"/>
                     </mxGeometry>
                 </mxCell>
+                <mxCell id="sub_app" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;verticalAlign=top;align=left;spacingLeft=10;" value="Sub-rede privada (aplicação)" vertex="1">
+                    <mxGeometry height="130" width="720" x="380" y="285" as="geometry"/>
+                </mxCell>
+                <mxCell id="api" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6c8ebf;" value="API (servidor de aplicação)" vertex="1">
+                    <mxGeometry height="60" width="120" x="680" y="315" as="geometry"/>
+                </mxCell>
+                <mxCell id="endpoint" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6c8ebf;" value="Endpoint privado (acesso ao storage)" vertex="1">
+                    <mxGeometry height="60" width="140" x="900" y="315" as="geometry"/>
+                </mxCell>
+                <mxCell id="storage" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="Armazenamento de arquivos privados (fotos, vídeos, etc)" vertex="1">
+                    <mxGeometry height="60" width="140" x="1220" y="315" as="geometry"/>
+                </mxCell>
+                <mxCell id="f4" edge="1" parent="1" source="lb" target="api" style="endArrow=classic;html=1;strokeWidth=2;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" value="4 · TCP 8080">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="f5" edge="1" parent="1" source="api" target="endpoint" style="endArrow=classic;startArrow=classic;html=1;strokeWidth=2;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" value="5 · HTTPS 443">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="f6" edge="1" parent="1" source="endpoint" target="storage" style="endArrow=classic;html=1;strokeWidth=2;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" value="6 · HTTPS 443">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="f8" edge="1" parent="1" source="vpn" target="api" style="endArrow=classic;html=1;strokeWidth=2;strokeColor=#d79b00;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0;entryDx=0;entryDy=0;" value="8 · SSH 22 (só pelo túnel VPN)">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
             </root>
         </mxGraphModel>
     </diagram>
