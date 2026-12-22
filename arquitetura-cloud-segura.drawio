@@ -4,7 +4,7 @@
             <root>
                 <mxCell id="0"/>
                 <mxCell id="1" parent="0"/>
-                <mxCell id="title" parent="1" style="text;html=1;fontSize=16;fontStyle=1;align=left;verticalAlign=middle;" value="Arquitetura Cloud Segura" vertex="1">
+                <mxCell id="title" parent="1" style="text;html=1;fontSize=16;fontStyle=1;align=left;verticalAlign=middle;" value="Arquitetura Cloud Segura (genérica)" vertex="1">
                     <mxGeometry height="30" width="320" x="20" y="30" as="geometry"/>
                 </mxCell>
                 <mxCell id="vpc" parent="1" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;fillColor=none;strokeColor=#666666;verticalAlign=top;align=left;spacingLeft=10;fontStyle=1;perimeterSpacing=0;" value="&lt;span style=&quot;white-space: pre;&quot;&gt;&#x9;&lt;/span&gt;&lt;span style=&quot;white-space: pre;&quot;&gt;&#x9;&lt;/span&gt;&lt;span style=&quot;white-space: pre;&quot;&gt;&#x9;&lt;/span&gt;Rede virtual privada (VPC)" vertex="1">
@@ -83,13 +83,30 @@
                 <mxCell id="sub_data" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;verticalAlign=top;align=left;spacingLeft=10;" value="Sub-rede privada (dados, sem rota para a internet)" vertex="1">
                     <mxGeometry height="130" width="720" x="380" y="470" as="geometry"/>
                 </mxCell>
-                <mxCell id="postgres" parent="1" style="shape=cylinder3;boundedLbl=1;size=12;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#9673a6;" value="Banco de dados&lt;br&gt;PostgreSQL" vertex="1">
+                <mxCell id="postgres" parent="1" style="shape=cylinder3;boundedLbl=1;size=12;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#9673a6;" value="Banco de dados" vertex="1">
                     <mxGeometry height="74" width="140" x="670" y="502" as="geometry"/>
                 </mxCell>
                 <mxCell id="db_rule" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;" value="Somente a API pode iniciar conexões com o banco.&lt;br&gt;Sem acesso público." vertex="1">
                     <mxGeometry height="80" width="190" x="865" y="499" as="geometry"/>
                 </mxCell>
-                <mxCell id="f9" edge="1" parent="1" source="api" target="postgres" style="endArrow=classic;html=1;strokeWidth=2;exitX=0.5;exitY=1;entryX=0.5;entryY=0;labelBackgroundColor=#ffffff;" value="9 · TCP 5432 (TLS)">
+                <mxCell id="f9" edge="1" parent="1" source="api" target="postgres" style="endArrow=classic;html=1;strokeWidth=2;exitX=0.5;exitY=1;entryX=0.5;entryY=0;labelBackgroundColor=#ffffff;" value="5 · TCP 5432">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+
+                <!-- Novos elementos da referência: regras de bloqueio, logs e IAM -->
+                <mxCell id="blocked_info" parent="1" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=8;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;gradientColor=none;" value="&lt;b&gt;Bloqueado&lt;/b&gt;&lt;div&gt;• Internet → API&lt;/div&gt;&lt;div&gt;• Internet → Banco de dados&lt;/div&gt;&lt;div&gt;• Internet → Armazenamento (acesso público)&lt;/div&gt;&lt;div&gt;• SSH/RDP aberto para a internet&lt;/div&gt;&lt;div&gt;• Sub-rede de dados → internet&lt;/div&gt;" vertex="1">
+                    <mxGeometry height="130" width="300" x="20" y="470" as="geometry"/>
+                </mxCell>
+                <mxCell id="logs" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;" value="Logs, monitoramento&lt;br&gt;e alertas" vertex="1">
+                    <mxGeometry height="80" width="120" x="1270" y="418" as="geometry"/>
+                </mxCell>
+                <mxCell id="iam" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;" value="IAM e gestão de&lt;br&gt;segredos (menor&lt;br&gt;privilégio)" vertex="1">
+                    <mxGeometry height="70" width="120" x="1270" y="538" as="geometry"/>
+                </mxCell>
+                <mxCell id="f_logs" edge="1" parent="1" source="vpc" target="logs" style="endArrow=classic;html=1;dashed=1;dashPattern=3 3;strokeColor=#b85450;strokeWidth=1;" value="Envio de logs">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="f_iam" edge="1" parent="1" source="iam" target="vpc" style="endArrow=classic;html=1;dashed=1;dashPattern=3 3;strokeColor=#b85450;strokeWidth=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" value="Permissões e credenciais">
                     <mxGeometry relative="1" as="geometry"/>
                 </mxCell>
             </root>
